@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""
+r"""
 Enhanced JSON → Markdown converter:
 - Recursive sections
 - TLDR support
@@ -14,7 +14,7 @@ import json
 import sys
 import re
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone
 
 # ------------------------------------------------------------
 # Utility
@@ -228,7 +228,7 @@ def convert_json_to_markdown(data: dict) -> str:
         md.append("> " + data["query"].strip().replace("\n", " "))
         md.append("")
 
-    md.append(f"_Generated: {datetime.utcnow().isoformat()} UTC_")
+    md.append(f"_Generated: {datetime.now(timezone.utc).isoformat()} UTC_")
     md.append("")
 
     sections = data.get("sections", [])
@@ -284,24 +284,33 @@ def convert_json_to_markdown(data: dict) -> str:
 # ------------------------------------------------------------
 # Main
 # ------------------------------------------------------------
-
 def main():
-    if len(sys.argv) < 3:
-        print("Usage: python convert_report.py input.json output.md")
+    if len(sys.argv) < 2:
+        print("Usage: python convert_report.py input.json [output.md]")
         sys.exit(1)
 
     input_path = Path(sys.argv[1])
-    output_path = Path(sys.argv[2])
 
+    # Determine output path
+    if len(sys.argv) >= 3:
+        output_path = Path(sys.argv[2])
+    else:
+        output_path = input_path.with_suffix(".md")
+        print(f"No output file specified. Using: {output_path}")
+
+    # Read input JSON
     with open(input_path, "r", encoding="utf-8") as f:
         data = json.load(f)
 
+    # Convert to Markdown
     md = convert_json_to_markdown(data)
 
+    # Write Markdown output
     with open(output_path, "w", encoding="utf-8") as f:
         f.write(md)
 
     print(f"Markdown written to: {output_path}")
+
 
 
 if __name__ == "__main__":
