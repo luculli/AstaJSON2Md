@@ -55,7 +55,7 @@ def render_table(table_obj, corpus_to_index=None):
         # First column: reference number to bibliography
         paper_corpus = r.get("paperCorpusId")
         if corpus_to_index and paper_corpus in corpus_to_index:
-            row_values.append(f"[{corpus_to_index[paper_corpus]}]")
+            row_values.append(f"[{paper_corpus}]")
         else:
             # Fallback to displayValue if no corpus mapping
             row_values.append(str(r.get("displayValue", "")).replace("\n", "<br>"))
