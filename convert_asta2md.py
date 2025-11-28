@@ -1,17 +1,13 @@
 #!/usr/bin/env python3
 """
-Full JSON → Markdown converter with:
- - Section rendering
- - TLDR support
- - Table rendering
- - Bibliography extraction
- - TOC generation
- - Math block conversion
- - Citation linking
- - Paper tag replacement <Paper ...></Paper>
-
-Usage:
-    python convert_report.py input.json output.md
+Enhanced JSON → Markdown converter:
+- Recursive sections
+- TLDR support
+- Table rendering with line breaks
+- Bibliography extraction
+- TOC generation with GitHub-style anchors
+- Math conversion (\(...\) → $...$, \[...\] → $$...$$)
+- Inline citation linking via <Paper ...>
 """
 
 import json
@@ -20,33 +16,19 @@ import re
 from pathlib import Path
 from datetime import datetime
 
-
 # ------------------------------------------------------------
-# Utility helpers
+# Utility
 # ------------------------------------------------------------
 
 def sanitize_heading(s: str) -> str:
     return re.sub(r'\s+', ' ', s).strip()
 
-
 def format_authors(authors):
     if not authors:
         return ""
-    names = []
-    for a in authors:
-        if isinstance(a, dict):
-            names.append(a.get("name") or "")
-        else:
-            names.append(str(a))
-    return ", ".join([n for n in names if n])
-
+    return ", ".join(a.get("name") if isinstance(a, dict) else str(a) for a in authors if a)
 
 def render_table(table_obj):
-    """
-    Converts table object into a markdown table.
-    Handles table.columns, table.rows, table.cells.
-    """
-    import json
     if not isinstance(table_obj, dict):
         return "```\n" + json.dumps(table_obj, indent=2) + "\n```"
 
@@ -57,11 +39,8 @@ def render_table(table_obj):
     if not cols or not rows:
         return "```\n" + json.dumps(table_obj, indent=2) + "\n```"
 
-    # header
     headers = [c.get("name", c.get("id", "")) for c in cols]
-    md = []
-    md.append("| " + " | ".join(headers) + " |")
-    md.append("| " + " | ".join(["---"] * len(headers)) + " |")
+    md = ["| " + " | ".join(headers) + " |", "| " + " | ".join(["---"] * len(headers)) + " |"]
 
     for r in rows:
         row_id = r.get("id", "")
@@ -69,37 +48,30 @@ def render_table(table_obj):
         for col in cols:
             col_id = col.get("id", "")
             key = f"{row_id}_{col_id}"
-
+            val = ""
             if key in cells:
                 val = cells[key].get("displayValue", "")
-            else:
-                if col is cols[0] and "displayValue" in r:
-                    val = r.get("displayValue", "")
-                else:
-                    val = ""
-            row_values.append(str(val).replace("\n", " "))
+            elif col is cols[0] and "displayValue" in r:
+                val = r.get("displayValue", "")
+            val = str(val).replace("\n", "<br>")
+            row_values.append(val)
         md.append("| " + " | ".join(row_values) + " |")
 
     return "\n".join(md)
 
-
 # ------------------------------------------------------------
-# Bibliography extraction
+# Bibliography
 # ------------------------------------------------------------
 
 def extract_bibliography(sections):
-    """
-    Deduplicate citations across all sections.
-    Produce bibliography entries and a corpusId → index mapping.
-    """
     seen = set()
     bibliography = []
     corpus_to_index = {}
 
-    for sec in sections:
+    def process_sec(sec):
         for c in sec.get("citations", []) or []:
             corpus = c.get("corpusId")
-            if corpus in seen:
+            if not corpus or corpus in seen:
                 continue
             seen.add(corpus)
 
@@ -109,51 +81,142 @@ def extract_bibliography(sections):
             year = paper.get("year")
             authors = format_authors(paper.get("authors"))
 
-            authors_fmt = f"**{authors}**" if authors else ""
-            title_fmt = f"_{title}_" if title else ""
+            parts = []
+            if authors: parts.append(f"**{authors}**")
+            if title: parts.append(f"_{title}_")
+            if venue: parts.append(venue)
+            if year: parts.append(str(year))
+            if corpus: parts.append(f"(corpusId: {corpus})")
 
-            line_parts = []
-            if authors_fmt:
-                line_parts.append(authors_fmt)
-            if title_fmt:
-                line_parts.append(title_fmt)
-            if venue:
-                line_parts.append(venue)
-            if year:
-                line_parts.append(str(year))
-            if corpus:
-                line_parts.append(f"(corpusId: {corpus})")
-
-
-            entry = " — ".join(line_parts)
-            bibliography.append(entry)
+            bibliography.append(" — ".join(parts))
             corpus_to_index[corpus] = len(bibliography)
+
+        for sub in sec.get("subsections", []):
+            process_sec(sub)
+
+    for sec in sections:
+        process_sec(sec)
 
     return bibliography, corpus_to_index
 
+# ------------------------------------------------------------
+# Markdown rendering
+# ------------------------------------------------------------
+
+def render_section(sec, corpus_to_index, title_to_corpus, level=2):
+    md = []
+    title = sec.get("title", f"Section")
+    md.append("#" * level + " " + sanitize_heading(title))
+    md.append("")
+
+    # TLDR
+    if sec.get("tldr"):
+        md.append(">" + '<div style="text-align: justify"> ' + sec["tldr"].strip())
+        md.append("</div>")
+
+
+    # Text
+    if sec.get("text"):
+        md.append('<div style="text-align: justify"> ' +sec["text"].strip())
+        md.append("</div>")
+
+    # Table
+    if "table" in sec:
+        md.append("**Table**")
+        md.append("")
+        md.append(render_table(sec["table"]))
+        md.append("")
+
+    # Section citations
+    citations = sec.get("citations", [])
+    if citations:
+        md.append("**Citations in this section:**")
+        md.append("")
+        for c in citations:
+            corpus = c.get("corpusId")
+            paper = c.get("paper") or {}
+            ptitle = paper.get("title", "")
+            pyear = paper.get("year")
+            authors = format_authors(paper.get("authors"))
+            line = "- "
+            if authors: line += f"{authors}. "
+            line += f"**{ptitle}**"
+            if pyear: line += f", {pyear}"
+            if corpus: line += f" (corpusId: {corpus})"
+            md.append(line)
+        md.append("")
+
+    # Subsections
+    for sub in sec.get("subsections", []):
+        md.extend(render_section(sub, corpus_to_index, title_to_corpus, level=level+1))
+
+    return md
 
 # ------------------------------------------------------------
-# Main conversion
+# Paper tag replacement
+# ------------------------------------------------------------
+
+def replace_paper_tags(md_text, title_to_corpus, corpus_to_index):
+    # handle <Paper ... /> and <Paper ...></Paper>
+    def paper_repl(match):
+        attrs = match.group(1)
+        m_title = re.search(r'paperTitle\s*=\s*[\'"]([^\'"]+)[\'"]', attrs)
+        title = m_title.group(1) if m_title else "Unknown Paper"
+
+        corpus = title_to_corpus.get(title)
+        if corpus and corpus in corpus_to_index:
+            idx = corpus_to_index[corpus]
+            return f"[{title}](#bib-{idx})"
+        return title
+
+    md_text = re.sub(r"<Paper\s+([^>/]+)\s*/?>", paper_repl, md_text)
+    md_text = re.sub(r"<Paper\s+([^>]+)></Paper>", paper_repl, md_text)
+    return md_text
+
+# ------------------------------------------------------------
+# Math conversion
+# ------------------------------------------------------------
+
+def convert_math_blocks(md_text):
+    # Inline: \( ... \) -> $...$
+    md_text = re.sub(r'\\\((.*?)\\\)', r'$\1$', md_text)
+    # Block: \[ ... \] -> $$...$$
+    md_text = re.sub(r'\\\[(.*?)\\\]', r'$$\1$$', md_text, flags=re.DOTALL)
+    return md_text
+
+# ------------------------------------------------------------
+# TOC generation (GitHub style)
+# ------------------------------------------------------------
+
+def generate_toc(md_lines):
+    toc = ["## Table of Contents", ""]
+    for line in md_lines:
+        m = re.match(r'^(#+)\s+(.+)', line)
+        if m:
+            level = len(m.group(1))
+            title = m.group(2)
+            # GitHub anchor style
+            anchor = re.sub(r'[^\w\- ]', '', title).replace(" ", "-").lower()
+            toc.append("  " * (level-2) + f"- [{title}](#{anchor})")
+    toc.append("")
+    return toc
+
+# ------------------------------------------------------------
+# Conversion
 # ------------------------------------------------------------
 
 def convert_json_to_markdown(data: dict) -> str:
     md = []
 
-    # -----------------------------
     # Title
-    # -----------------------------
     report_title = data.get("reportTitle") or data.get("title") or "Report"
     md.append("# " + sanitize_heading(report_title))
     md.append("")
 
-    # -----------------------------
     # Metadata
-    # -----------------------------
     meta = []
-    if "id" in data:
-        meta.append(f"**id:** `{data['id']}`")
-    if "type" in data:
-        meta.append(f"**type:** `{data['type']}`")
+    if "id" in data: meta.append(f"**id:** `{data['id']}`")
+    if "type" in data: meta.append(f"**type:** `{data['type']}`")
     if meta:
         md.append(" | ".join(meta))
         md.append("")
@@ -170,74 +233,27 @@ def convert_json_to_markdown(data: dict) -> str:
 
     sections = data.get("sections", [])
 
-    # ----------------------------------------------------------
-    # Extract bibliography first (so that paper linking can work)
-    # ----------------------------------------------------------
+    # Bibliography
     bibliography, corpus_to_index = extract_bibliography(sections)
 
     # Build title → corpusId mapping
     title_to_corpus = {}
-    for sec in sections:
+    def map_titles(sec):
         for c in sec.get("citations", []) or []:
             paper = c.get("paper") or {}
             title = paper.get("title")
             corpus = c.get("corpusId")
             if title and corpus:
                 title_to_corpus[title] = corpus
+        for sub in sec.get("subsections", []):
+            map_titles(sub)
+    for sec in sections: map_titles(sec)
 
-    # ----------------------------------------------------------
     # Render sections
-    # ----------------------------------------------------------
-    for idx, sec in enumerate(sections):
-        title = sec.get("title") or f"Section {idx+1}"
-        md.append("## " + sanitize_heading(title))
-        md.append("")
+    for sec in sections:
+        md.extend(render_section(sec, corpus_to_index, title_to_corpus))
 
-        # TLDR
-        if sec.get("tldr"):
-            md.append(">" + '<div style="text-align: justify"> ' + sec["tldr"].strip())
-            md.append("</div>")
-
-        # Text body
-        text = sec.get("text")
-        if text:
-            md.append('<div style="text-align: justify"> ' + text.strip())
-            md.append("</div>")
-
-        # Table support
-        if "table" in sec and isinstance(sec["table"], dict):
-            md.append("**Table**")
-            md.append("")
-            md.append(render_table(sec["table"]))
-            md.append("")
-
-        # Section citations (short listing)
-        citations = sec.get("citations", [])
-        if citations:
-            md.append("**Citations referenced in this section:**")
-            md.append("")
-            for c in citations:
-                corpus = c.get("corpusId")
-                paper = c.get("paper") or {}
-                ptitle = paper.get("title", "")
-                pyear = paper.get("year")
-                authors = format_authors(paper.get("authors"))
-
-                line = "- "
-                if authors:
-                    line += f"{authors}. "
-                line += f"**{ptitle}**"
-                if pyear:
-                    line += f", {pyear}"
-                if corpus:
-                    line += f" (corpusId: {corpus})"
-
-                md.append(line)
-            md.append("")
-
-    # -----------------------------
     # Bibliography
-    # -----------------------------
     if bibliography:
         md.append("## Bibliography")
         md.append("")
@@ -245,76 +261,28 @@ def convert_json_to_markdown(data: dict) -> str:
             md.append(f'- <a name="bib-{i}"></a>{entry}')
         md.append("")
 
-    # ----------------------------------------------------------
-    # Fix: Replace <Paper ...></Paper>
-    # ----------------------------------------------------------
-
-    def paper_repl(match):
-        attrs = match.group(1)
-        m_title = re.search(r'paperTitle="([^"]+)"', attrs)
-        title = m_title.group(1) if m_title else "Unknown Paper"
-
-        corpus = title_to_corpus.get(title)
-        if corpus and corpus in corpus_to_index:
-            idx = corpus_to_index[corpus]
-            return f"[{title}](#bib-{idx})"
-        return title
-
     md_text = "\n".join(md)
 
-    # Handles:
-    #   <Paper ...></Paper>
-    #   <Paper .../>
-    #   <Paper ... >
-    md_text = re.sub(
-        r"<Paper\s+([^>]+)></Paper>",
-        paper_repl,
-        md_text
-    )
-    md_text = re.sub(
-        r"<Paper\s+([^>/]+)/?>",
-        paper_repl,
-        md_text
-    )
+    # Replace <Paper> tags
+    md_text = replace_paper_tags(md_text, title_to_corpus, corpus_to_index)
 
-    # ----------------------------------------------------------
-    # Math block conversion \( ... \) → $$ ... $$
-    # ----------------------------------------------------------
-    md_text = re.sub(r'\\\((.*?)\\\)', r'$$\1$$', md_text)
+    # Math conversion
+    md_text = convert_math_blocks(md_text)
 
-    # ----------------------------------------------------------
-    # Generate TOC
-    # ----------------------------------------------------------
+    # TOC
     lines = md_text.split("\n")
-    toc = ["## Table of Contents"]
-
-    for line in lines:
-        m = re.match(r'^(##+)\s+(.+)', line)
-        if m:
-            level = len(m.group(1)) - 1
-            title = m.group(2)
-            anchor = re.sub(r'[^a-zA-Z0-9]+', '-', title).strip('-').lower()
-            toc.append("  " * (level - 1) + f"- [{title}](#{anchor})")
-
-    # Insert TOC after main title
+    toc = generate_toc(lines)
+    # Insert TOC after title
     for i, line in enumerate(lines):
         if line.startswith("# "):
             insert_pos = i + 2
             break
-
-    md_text = (
-        "\n".join(lines[:insert_pos])
-        + "\n"
-        + "\n".join(toc)
-        + "\n\n"
-        + "\n".join(lines[insert_pos:])
-    )
+    md_text = "\n".join(lines[:insert_pos] + toc + lines[insert_pos:])
 
     return md_text
 
-
 # ------------------------------------------------------------
-# Entry point
+# Main
 # ------------------------------------------------------------
 
 def main():
