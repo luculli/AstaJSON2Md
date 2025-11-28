@@ -20,7 +20,7 @@
 
 > Laser induced plasma and Dynamic Refractive Index
 
-_Generated: 2025-11-28T13:30:05.033433+00:00 UTC_
+_Generated: 2025-11-28T16:20:27.185284+00:00 UTC_
 
 ## Background: Fundamental Physics of Plasma Refractive Index
 
