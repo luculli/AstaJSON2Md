@@ -20,18 +20,20 @@
 
 > Laser induced plasma and Dynamic Refractive Index
 
-_Generated: 2025-11-28T13:17:45.427813+00:00 UTC_
+_Generated: 2025-11-28T13:30:05.033433+00:00 UTC_
 
 ## Background: Fundamental Physics of Plasma Refractive Index
 
 ><div style="text-align: justify"> The refractive index of plasma depends on the ratio of plasma frequency to laser frequency, with relativistic effects and density variations creating spatial gradients that can focus or guide laser beams. These refractive index changes form the basis for plasma-based optical elements like waveguides and focusing structures. (6 sources)
 </div>
+
 <div style="text-align: justify"> The refractive index of plasma provides the fundamental mechanism through which intense laser pulses interact with and modify plasma optical properties. The basic expression for plasma refractive index is given by η = (1 - ωp²/ω₀²)^(1/2), where ωp is the plasma frequency and ω₀ is the driving laser frequency (Ibbotson et al., 2010)</Paper> (Kaluza et al., 2008)</Paper>. This relationship shows that the refractive index decreases as plasma density increases, since the plasma frequency ωp = (nee²/ε₀me)^(1/2) depends directly on electron density ne (Kaluza et al., 2008)</Paper>.
 
 When intense laser pulses propagate through plasma, relativistic effects become important and modify the basic refractive index expression. The relativistic correction introduces the Lorentz factor γ, giving η(r) = (1 - ne²e²/(γ(r)meε₀ω²))^(1/2), where γ varies spatially due to the laser intensity profile (Hooker, 2013)</Paper>. For laser beams with Gaussian intensity profiles peaked on axis, this relativistic variation creates a transverse refractive index profile that is also peaked on axis, naturally forming a focusing structure similar to gradient-index optical fibers (Ibbotson et al., 2010)</Paper> (Hooker, 2013)</Paper>.
 
 The spatial variation of the refractive index can arise from multiple physical mechanisms beyond relativistic effects. Plasma channels with lower density on axis create axially peaked refractive index profiles that provide laser guiding (Hooker, 2013)</Paper>. Additionally, steep local refractive index variations can occur due to plasma depletion and buildup, as well as varying degrees of relativistic electron heating (King et al., 2023)</Paper> (Frazer et al., 2020)</Paper>. The complete description of the refractive index profile includes contributions from preformed plasma channels, plasma wave effects, and relativistic laser guiding, where the focusing strength scales with the normalized laser amplitude a² (Cros, 2017)</Paper>.
 </div>
+
 **Citations in this section:**
 
 - T. Ibbotson, N. Bourgeois, T. P. Rowlands-Rees, L. S. Caballero, S. Bajlekov, P. A. Walker, S. Kneip, S. Mangles, S. Nagel, C. Palmer, N. Delerue, G. Doucas, D. Urner, O. Chekhlov, R. Clarke, E. Divall, K. Ertel, P. Foster, S. Hawkes, C. Hooker, B. Parry, P. Rajeev, M. Streeter, S. Hooker. **Investigation of the role of plasma channels as waveguides for laser-wakefield accelerators**, 2010 (corpusId: 119485411)
@@ -45,6 +47,7 @@ The spatial variation of the refractive index can arise from multiple physical m
 
 ><div style="text-align: justify"> Refractive index changes in laser-induced plasma arise from competing effects: Kerr nonlinearity creates positive changes that focus the beam, while plasma formation produces negative changes that defocus it. Additional mechanisms include structural rearrangement, thermal effects, shock waves, and absorption changes through defect creation. (8 sources)
 </div>
+
 <div style="text-align: justify"> The dynamic refractive index changes in laser-induced plasma result from a complex interplay of multiple competing physical mechanisms operating on different timescales. The primary mechanism driving filamentation is the balance between self-focusing and plasma defocusing effects. Self-focusing stems from the Kerr effect, which manifests as a positive refractive index change that acts like a focusing lens, converging the beam and maximizing optical intensity at the central focus (Qin et al., 2024)</Paper>. However, when the optical intensity reaches the ionization threshold, plasma formation creates free electrons that contribute a negative refractive index change, preventing further self-focusing and creating a defocusing effect (Hughes, 2007)</Paper> (Rosenthal et al., 2014)</Paper>. This dynamic competition between positive Kerr-induced changes and negative plasma-induced changes collectively shapes the phenomenon of filamentation (Qin et al., 2024)</Paper>.
 
 Beyond the fundamental plasma effects, several additional mechanisms contribute to refractive index modifications in different material systems. In transparent solids, ultrafast laser-induced refractive index changes involve physical rearrangement of the structural network, with densification induced by fast temperature changes and plasma shock waves having significant impact on the final refractive index change (Lapointe et al., 2020)</Paper> (Sakakura et al., 2007)</Paper>. The laser energy transfer process begins with strong-field nonlinear ionization creating electron-hole plasma, followed by energy transfer to free carriers through inverse Bremsstrahlung and subsequent transfer to the material matrix through collisional processes, ultimately leading to local temperature elevation and material rearrangement (D</Paper>.
@@ -53,6 +56,7 @@ The refractive index changes can manifest as either positive (Type I) or negativ
 
 The temporal evolution of these refractive index changes can be extremely rapid, with femtosecond laser-induced phase transitions achieving refractive index contrasts of approximately 100% or more within tens of femtoseconds (Huang et al., 2025)</Paper>. This substantial contrast is determined by plasma dispersion and can be tuned by varying the plasma density, with the time-dependent plasma frequency governing the dispersive behavior of the refractive index during the laser pulse duration (Huang et al., 2025)</Paper>.
 </div>
+
 **Citations in this section:**
 
 - Muyang Qin, Xinjing Zhao, Hanyue Fan, Ruizhe Leng, Yanhao Yu, Aiwu Li, Bingrong Gao. **Ultrafast Laser Processing for High-Aspect-Ratio Structures**, 2024 (corpusId: 272339825)
@@ -68,6 +72,7 @@ The temporal evolution of these refractive index changes can be extremely rapid,
 
 ><div style="text-align: justify"> The mathematical description of plasma refractive index involves several key models: the basic plasma dispersion relation, relativistic corrections using the Lorentz factor, the Drude model for free carriers, and combined equations accounting for both Kerr nonlinearity and plasma effects. These equations form the foundation for predicting and controlling laser-plasma interactions. (9 sources)
 </div>
+
 <div style="text-align: justify"> The fundamental equation for plasma refractive index is the dispersion relation η = (1 - ωp²/ω₀²)^(1/2), where ωp is the plasma frequency and ω₀ is the driving laser frequency (Ibbotson et al., 2010)</Paper>. The plasma frequency itself is defined as ωp = (nee²/ε₀me)^(1/2), where ne is the electron density, e is the electron charge, ε₀ is the vacuum permittivity, and me is the electron mass (Kaluza et al., 2008)</Paper>. This can also be expressed in terms of critical density as η = (1 - ne/ncr)^(1/2), where ncr = ε₀meωL²/e² is the critical density for laser propagation (Kaluza et al., 2008)</Paper>.
 
 For high-intensity laser interactions, relativistic effects modify the basic refractive index expression to η(r) = (1 - ne²e²/(γ(r)meε₀ω²))^(1/2), where γ(r) is the spatially-varying Lorentz factor (Hooker, 2013)</Paper> (Ibbotson et al., 2010)</Paper>. This relativistic correction accounts for the intensity-dependent nature of the refractive index in strong electromagnetic fields.
@@ -76,16 +81,17 @@ The Drude model provides a comprehensive framework for describing optical proper
 
 Combined models account for both nonlinear optical effects and plasma formation through temporal refractive index changes Δn(ξ) = n₂I(ξ) - (e²/2ε₀mec)∫ρ(ξ')dξ', where the first term represents the Kerr effect and the second term accounts for free carrier plasma effects (Gong et al., 2021)</Paper> (Gong et al._1, 2021)</Paper>. Plasma formation itself is described by multiphoton ionization equations that specify generated plasma density under consideration of free electron recombination (Gao et al., 2021)</Paper>.
 </div>
+
 **Table**
 
-| Plasma Generation Mechanism | Refractive Index Modeling | Laser Parameters And Characteristics | Application Or Phenomenon Studied | Material/Medium Of Interaction | Observed Plasma/Refractive Index Effect |
-| --- | --- | --- | --- | --- | --- |
-| Self-focusing and channel-assisted guiding | Theory of self-focusing and self-guiding | 30 TW input laser power | Laser-wakefield acceleration, self-focusing, and self-guiding | Plasma channels, gas-jet, or cell | Self-focusing, self-guiding, channel-assisted guiding |
-| Multiphoton and avalanche ionization | generic rate equation | femtosecond, bandwidth-limited, temporally asymmetric, shaped pulses | Ionization mechanisms in water | water | Dynamics of free-electron plasma |
-| Multiphoton ionization and avalanche ionization create plasma at high fluences. | Drude model, integrated with the Two-Temperature Model, using a temperature-dependent refractive index. | The laser used had a central wavelength of 1030 nm, a temporal width of 300 fs, a repetition rate of 2 MHz, and a maximum pulse energy of 40 µJ. | Femtosecond laser-induced ablation and excitation dynamics in monocrystalline silicon, involving electron-hole plasma. | Monocrystalline silicon (Si). | Reflectivity increased to a temporary stable state. |
-| dual-color laser filamentation | Intensity-induced refractive index change | dual-color laser; infrared pump energy | THz generation in dual-color laser filament | Gases, air | Intensity-induced refractive index change causes linear phase shift |
-| dual-color laser filamentation | Intensity-induced refractive index change | Dual-color laser; infrared pump energy | THz generation | Gases, air | Intensity-induced refractive index change shifts optimum phase |
-| Multiphoton ionization, collision ionization, and avalanche ionization create plasma, influenced by laser intensity, pulse energy, and plate positions. | Plasma-induced refractive index change is proportional to plasma density, calculated via multiphoton-ionization and Keldysh's rate. | 40 fs, 790-800 nm, 0.5-0.8 mJ pulses generated annular few-cycle pulses (5.0-8.8 fs). | Self-compression and few-cycle pulse generation using plasma-induced negative dispersion. | Solid thin plates, specifically fused silica plates. | Plasma-induced negative dispersion leads to pulse self-compression and annular beam formation. |
+| Paper | Plasma Generation Mechanism | Refractive Index Modeling | Laser Parameters And Characteristics | Application Or Phenomenon Studied | Material/Medium Of Interaction | Observed Plasma/Refractive Index Effect |
+| --- | --- | --- | --- | --- | --- | --- |
+| Investigation of the role of plasma channels as waveguides for laser-wakefield accelerators | Self-focusing and channel-assisted guiding | Theory of self-focusing and self-guiding | 30 TW input laser power | Laser-wakefield acceleration, self-focusing, and self-guiding | Plasma channels, gas-jet, or cell | Self-focusing, self-guiding, channel-assisted guiding |
+| Real-time observation of transient electron density in water irradiated with tailored femtosecond laser pulses | Multiphoton and avalanche ionization | generic rate equation | femtosecond, bandwidth-limited, temporally asymmetric, shaped pulses | Ionization mechanisms in water | water | Dynamics of free-electron plasma |
+| Femtosecond-Laser-Ablation Dynamics in Silicon Revealed by Transient Reflectivity Change | Multiphoton ionization and avalanche ionization create plasma at high fluences. | Drude model, integrated with the Two-Temperature Model, using a temperature-dependent refractive index. | The laser used had a central wavelength of 1030 nm, a temporal width of 300 fs, a repetition rate of 2 MHz, and a maximum pulse energy of 40 µJ. | Femtosecond laser-induced ablation and excitation dynamics in monocrystalline silicon, involving electron-hole plasma. | Monocrystalline silicon (Si). | Reflectivity increased to a temporary stable state. |
+| Intensity-dependent self-induced dual-color laser phase modulation and its effect on terahertz generation | dual-color laser filamentation | Intensity-induced refractive index change | dual-color laser; infrared pump energy | THz generation in dual-color laser filament | Gases, air | Intensity-induced refractive index change causes linear phase shift |
+| Intensity-dependent self-induced dual-color laser phase modulation and its effect on terahertz generation | dual-color laser filamentation | Intensity-induced refractive index change | Dual-color laser; infrared pump energy | THz generation | Gases, air | Intensity-induced refractive index change shifts optimum phase |
+| Generation of annular femtosecond few-cycle pulses by self-compression and spatial filtering in solid thin plates. | Multiphoton ionization, collision ionization, and avalanche ionization create plasma, influenced by laser intensity, pulse energy, and plate positions. | Plasma-induced refractive index change is proportional to plasma density, calculated via multiphoton-ionization and Keldysh's rate. | 40 fs, 790-800 nm, 0.5-0.8 mJ pulses generated annular few-cycle pulses (5.0-8.8 fs). | Self-compression and few-cycle pulse generation using plasma-induced negative dispersion. | Solid thin plates, specifically fused silica plates. | Plasma-induced negative dispersion leads to pulse self-compression and annular beam formation. |
 
 **Citations in this section:**
 
@@ -103,6 +109,7 @@ Combined models account for both nonlinear optical effects and plasma formation 
 
 ><div style="text-align: justify"> Laser-induced plasma refractive index changes evolve across multiple timescales, from femtosecond ionization creating 100% refractive index contrasts to microsecond thermal effects. The dynamics involve fast electron density decay, hydrodynamic expansion, shock wave propagation, and thermal cooling, each contributing different mechanisms to the overall refractive index evolution. (7 sources)
 </div>
+
 <div style="text-align: justify"> The temporal evolution of refractive index changes in laser-induced plasma spans an enormous range of timescales, from sub-femtosecond ionization events to millisecond thermal relaxation processes. The fastest changes occur during the laser pulse itself, where femtosecond laser-induced phase transitions from neutral gas to plasma achieve refractive index contrasts of approximately 100% or more within tens of femtoseconds (Huang et al., 2025)</Paper>. During this initial phase, ionization onset occurs at approximately -20 fs, and after t = 40 fs, the ionization probability saturates and the electron density becomes time-independent (Huang et al., 2025)</Paper>.
 
 The early post-pulse dynamics are dominated by plasma decay processes, where the fast temporal evolution of the refractive index is explained by the exponential decay of the electron density (Pokharel et al., 2025)</Paper>. Over the first few nanoseconds, the response is dominated by the presence of free electrons and their recombination with ions (Trabold et al., 2019)</Paper>. The time-dependent plasma frequency governs this evolution through ωp(t) = ρe(t)e²/ε₀me, which directly affects the dispersive behavior of the refractive index (Huang et al., 2025)</Paper>.
@@ -113,6 +120,7 @@ On longer timescales, thermal effects become the dominant mechanism governing re
 
 This multi-scale temporal evolution creates complex dynamics where pondermotive forces from high-intensity laser fields make the actual processes more dynamical than static plasma models predict (Homma et al., 2011)</Paper>. The spatial and temporal evolution of dielectric properties can be measured through time-resolved absorption and phase-shift measurements, providing detailed information about plasma relaxation processes (Jurgens et al., 2024)</Paper>.
 </div>
+
 **Citations in this section:**
 
 - Yindong Huang, Bin Zhou, Aijun Xuan, Mingxin Gao, J. Lou, X. Qu, Zengxiu Zhao, Ce Shang, Xuchen Wang, Chao Chang, V. Asadchy. **Terahertz frequency conversion at plasma-induced time boundary**, 2025 (corpusId: 280322989)
@@ -127,9 +135,8 @@ This multi-scale temporal evolution creates complex dynamics where pondermotive 
 
 ><div style="text-align: justify"> Multiple interferometric and optical techniques measure plasma refractive index changes, including multi-wavelength interferometry, shadowgraphy, and time-resolved methods. Applications span from waveguide fabrication and laser ablation monitoring to plasma diagnostics and material processing control. (9 sources)
 </div>
-<div style="text-align: justify"> 
 
-### Interferometric Methods
+<div style="text-align: justify"> ### Interferometric Methods
 
 - **Multi-wavelength interferometry** - Uses different wavelengths to separate electron, ion, and atomic contributions to refractive index changes, with characteristic electron concentrations measurable at different wavelengths (2.4×10¹⁸ cm⁻³ at 405 nm vs 4.5×10¹⁷ cm⁻³ at 671 nm) (Loktionov et al., 2018)</Paper>
 
@@ -159,16 +166,17 @@ This multi-scale temporal evolution creates complex dynamics where pondermotive 
 
 - **Multi-component analysis** - Linear combination models separate contributions from different gas species and plasma constituents (electrons, ions, atoms) in dilute gas mixtures (Donadello et al., 2020)</Paper>
 </div>
+
 **Table**
 
-| Measurement Technique | Measured Property | Laser Type And Parameters | Medium/Material Under Study | Application/Goal | Plasma Characteristic Studied |
-| --- | --- | --- | --- | --- | --- |
-| Two- and three-wavelength polarization interferometers | Transparent media optical properties | UV-NIR (380-900 nm) spectral range | Transparent media, plasma, birefringent objects | plasma diagnostics, measurement of transparent media optical properties | atom and electron number densities |
-| Self-mixing interferometry (SMI) and high-speed imaging. | Plasma electron number density. | Pulsed fiber laser, 532 nm wavelength, 1.2 ns pulse duration, 50-300 kHz repetition rate. | Plasma plumes generated from stainless steel (AISI 301) and commercially pure titanium (grade 2) targets in a standard atmosphere. | Plasma concentration monitoring and control | The study focuses on plasma electron number density, accumulation, and expansion dynamics. |
-| Time-resolved quantitative shadowgraphy with two-plane imaging was used to characterize the laser-induced plasma and refractive index changes. | Refractive index variation, transient absorption, and derived electron density. | An amplified Ti:Sapphire laser system delivering 800 nm, 100 fs pulses at a 1 kHz rate was used. | The laser-induced plasma and refractive index changes are investigated in de-ionized water. | space-time characterization of refractive index and absorption | Spatio-temporal refractive index, absorption, electron density, formation, evolution, size, and solvation effects of light-plasma filaments. |
-| Shadowgraphy, using a pulsed Nd-YAG laser and a shadowgram-type optical system. | Voltage, current, current derivative, plasma dynamics, pinch length, and pinch radius. | A pulsed Nd-YAG laser with a 170-picosecond pulse duration and 532 nm wavelength was used. | Deuterium gas at pressures ranging from 1 to 20 mbar. | Material modification, nanosatellite thruster development, fusion reactor material testing, and experimental plasma physics education. | Z-pinch effect, plasma dynamics (axial, pinch, disruptions), pinch length and radius, and current sheath thickness. |
-| Schlieren imaging was used to probe refractive index changes and plasma column properties. | Transmitted pulse energy, transverse pulse width, plasma column core radius, and sheath layer width. | Ultra-short, ~120 fs pulses with 780 nm or 810 nm central wavelengths. | Rubidium vapor. | Creating long, homogeneous plasma columns for plasma wakefield accelerators, lightning protection, and remote sensing. | The study focuses on the plasma column's transverse width, core radius, sheath layer width, and ionization fraction. |
-| in situ plasma emission microscopy | plasma distribution, refractive index distribution | 500 fs pulse duration, 500 kHz repetition rate, and 1030 nm wavelength. | La-phosphate glass samples (Kigre-QxErSpa100) doped with Er2O3 and Yb2O3. | Enabling direct control over ion-migration and index distribution for waveguide writing and other fs-laser induced ion-migration applications. | The study focuses on the plasma's 2D spatial distribution, including its size, shape, position, aspect ratio, area, filamentation, and focal shift. |
+| Paper | Measurement Technique | Measured Property | Laser Type And Parameters | Medium/Material Under Study | Application/Goal | Plasma Characteristic Studied |
+| --- | --- | --- | --- | --- | --- | --- |
+| Application of polarization interferometry to plasma diagnostics | Two- and three-wavelength polarization interferometers | Transparent media optical properties | UV-NIR (380-900 nm) spectral range | Transparent media, plasma, birefringent objects | plasma diagnostics, measurement of transparent media optical properties | atom and electron number densities |
+| Time-resolved quantification of plasma accumulation induced by multi-pulse laser ablation using self-mixing interferometry | Self-mixing interferometry (SMI) and high-speed imaging. | Plasma electron number density. | Pulsed fiber laser, 532 nm wavelength, 1.2 ns pulse duration, 50-300 kHz repetition rate. | Plasma plumes generated from stainless steel (AISI 301) and commercially pure titanium (grade 2) targets in a standard atmosphere. | Plasma concentration monitoring and control | The study focuses on plasma electron number density, accumulation, and expansion dynamics. |
+| Time-resolved refractive index and absorption mapping of light-plasma filaments in water. | Time-resolved quantitative shadowgraphy with two-plane imaging was used to characterize the laser-induced plasma and refractive index changes. | Refractive index variation, transient absorption, and derived electron density. | An amplified Ti:Sapphire laser system delivering 800 nm, 100 fs pulses at a 1 kHz rate was used. | The laser-induced plasma and refractive index changes are investigated in de-ionized water. | space-time characterization of refractive index and absorption | Spatio-temporal refractive index, absorption, electron density, formation, evolution, size, and solvation effects of light-plasma filaments. |
+| Development of a Miniaturized 2-Joule Pulsed Plasma Source Based on Plasma Focus Technology: Applications in Extreme Condition Materials and Nanosatellite Orientation | Shadowgraphy, using a pulsed Nd-YAG laser and a shadowgram-type optical system. | Voltage, current, current derivative, plasma dynamics, pinch length, and pinch radius. | A pulsed Nd-YAG laser with a 170-picosecond pulse duration and 532 nm wavelength was used. | Deuterium gas at pressures ranging from 1 to 20 mbar. | Material modification, nanosatellite thruster development, fusion reactor material testing, and experimental plasma physics education. | Z-pinch effect, plasma dynamics (axial, pinch, disruptions), pinch length and radius, and current sheath thickness. |
+| Generation of 10-m-lengthscale plasma columns by resonant and off-resonant laser pulses | Schlieren imaging was used to probe refractive index changes and plasma column properties. | Transmitted pulse energy, transverse pulse width, plasma column core radius, and sheath layer width. | Ultra-short, ~120 fs pulses with 780 nm or 810 nm central wavelengths. | Rubidium vapor. | Creating long, homogeneous plasma columns for plasma wakefield accelerators, lightning protection, and remote sensing. | The study focuses on the plasma column's transverse width, core radius, sheath layer width, and ionization fraction. |
+| Controlling plasma distributions as driving forces for ion migration during fs laser writing | in situ plasma emission microscopy | plasma distribution, refractive index distribution | 500 fs pulse duration, 500 kHz repetition rate, and 1030 nm wavelength. | La-phosphate glass samples (Kigre-QxErSpa100) doped with Er2O3 and Yb2O3. | Enabling direct control over ion-migration and index distribution for waveguide writing and other fs-laser induced ion-migration applications. | The study focuses on the plasma's 2D spatial distribution, including its size, shape, position, aspect ratio, area, filamentation, and focal shift. |
 
 **Citations in this section:**
 
@@ -186,6 +194,7 @@ This multi-scale temporal evolution creates complex dynamics where pondermotive 
 
 ><div style="text-align: justify"> Different materials exhibit distinct refractive index behaviors under laser-induced plasma formation, from atmospheric gases showing self-induced birefringence and filamentation to fused silica creating high-density plasma with dramatic index changes that can bend laser trajectories. Each material system has unique characteristics that determine the magnitude and spatial distribution of refractive index modifications. (7 sources)
 </div>
+
 <div style="text-align: justify"> Atmospheric gases represent one of the most extensively studied material systems for laser-induced plasma effects, where the propagation of laser filaments is well understood as a dynamic balance between Kerr self-focusing and defocusing on laser-generated plasma (Bejot et al., 2008)</Paper> (Berge et al., 2006)</Paper> (Kasparian et al., 2008)</Paper> (Braun et al., 1995)</Paper>. In gases such as argon, nitrogen, and nitrous oxide, ultrashort laser pulses create self-induced birefringence that originates from the difference between the nonlinear refractive indices induced by the filament on the axes parallel and orthogonal to its polarization, generating refractive index changes in the 10⁻⁵ range (Bejot et al., 2008)</Paper> (Chen et al., 2007)</Paper>. These atmospheric systems enable self-channeling of ultrashort laser pulses through extended distances, with demonstrations of pulse propagation through 20 meters of air while maintaining constant pulse characteristics (Braun et al., 1995)</Paper>.
 
 Solid transparent materials, particularly fused silica, exhibit dramatically different behavior with much larger refractive index modifications. In fused silica, femtosecond laser pulses can produce plasma densities on the order of 10¹⁹ cm⁻³, corresponding to refractive index changes as high as 0.01 (Wang et al., 2015)</Paper>. These substantial refractive index gradients are sufficient to bend the propagation trajectory of femtosecond pulses, with light traveling through the plasma wedge bending toward regions of lower plasma density where the refractive index is higher (Wang et al., 2015)</Paper>. The bending effect becomes more pronounced with higher pulse energies, as stronger photoionization creates larger gradients due to enhanced asymmetry in the plasma density distribution (Wang et al., 2015)</Paper>.
@@ -194,6 +203,7 @@ Preformed plasma systems present another distinct category where radial density 
 
 The material-dependent nature of these effects spans several orders of magnitude in refractive index change, from 10⁻⁵ modifications in atmospheric gases to 10⁻² changes in solid dielectrics, with each system offering unique advantages for different applications ranging from atmospheric remote sensing to precision waveguide fabrication.
 </div>
+
 **Citations in this section:**
 
 - P. Béjot, Yannick Petit, L. Bonacina, J. Kasparian, M. Moret, Jean-Pierre Wolf. **Ultrafast gaseous "half-wave plate".**, 2008 (corpusId: 20734224)

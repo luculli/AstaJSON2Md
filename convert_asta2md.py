@@ -28,7 +28,12 @@ def format_authors(authors):
         return ""
     return ", ".join(a.get("name") if isinstance(a, dict) else str(a) for a in authors if a)
 
-def render_table(table_obj):
+def render_table(table_obj, corpus_to_index=None):
+    """
+    Convert a table JSON object into Markdown table.
+    - First column: reference to bibliography [n]
+    - Other columns from cells
+    """
     if not isinstance(table_obj, dict):
         return "```\n" + json.dumps(table_obj, indent=2) + "\n```"
 
@@ -39,25 +44,37 @@ def render_table(table_obj):
     if not cols or not rows:
         return "```\n" + json.dumps(table_obj, indent=2) + "\n```"
 
-    headers = [c.get("name", c.get("id", "")) for c in cols]
+    # Headers: Paper reference + other columns
+    headers = ["Paper"] + [c.get("name", c.get("id", "")) for c in cols]
     md = ["| " + " | ".join(headers) + " |", "| " + " | ".join(["---"] * len(headers)) + " |"]
 
     for r in rows:
         row_id = r.get("id", "")
         row_values = []
+
+        # First column: reference number to bibliography
+        paper_corpus = r.get("paperCorpusId")
+        if corpus_to_index and paper_corpus in corpus_to_index:
+            row_values.append(f"[{corpus_to_index[paper_corpus]}]")
+        else:
+            # Fallback to displayValue if no corpus mapping
+            row_values.append(str(r.get("displayValue", "")).replace("\n", "<br>"))
+
+        # Remaining columns from cells
         for col in cols:
             col_id = col.get("id", "")
             key = f"{row_id}_{col_id}"
             val = ""
             if key in cells:
-                val = cells[key].get("displayValue", "")
-            elif col is cols[0] and "displayValue" in r:
-                val = r.get("displayValue", "")
-            val = str(val).replace("\n", "<br>")
+                val = str(cells[key].get("displayValue", "")).replace("\n", "<br>")
             row_values.append(val)
+
         md.append("| " + " | ".join(row_values) + " |")
 
     return "\n".join(md)
+
+
+
 
 # ------------------------------------------------------------
 # Bibliography
@@ -113,12 +130,14 @@ def render_section(sec, corpus_to_index, title_to_corpus, level=2):
     if sec.get("tldr"):
         md.append(">" + '<div style="text-align: justify"> ' + sec["tldr"].strip())
         md.append("</div>")
+        md.append("")
 
 
     # Text
     if sec.get("text"):
         md.append('<div style="text-align: justify"> ' +sec["text"].strip())
         md.append("</div>")
+        md.append("")
 
     # Table
     if "table" in sec:
